@@ -4,6 +4,7 @@
 #include<cstdlib>
 #include<unistd.h>
 #include<SFML/Graphics.hpp>
+#include<string>
 using namespace sf;
 using namespace std;
 int main() {
@@ -43,7 +44,7 @@ int main() {
                 window.close();
                 return 0;
 } if(e.type==Event::MouseButtonPressed) {
-        Vector2i mouse=Mouse:getPosition(window);
+        Vector2i mouse=Mouse::getPosition(window);
         if(btnExit.getGlobalBounds().contains(mouse.x,mouse.y)) {
             return 0;
 } if(btnCont.getGlobalBounds().contains(mouse.x,mouse.y)) {
@@ -58,7 +59,7 @@ int main() {
     window.draw(txtCont);
     window.display();
 }
-    cout<<"\033
+    cout<<"\033";
     cout<<":("<<endl;
     cout<<"Your PC ran into a problem and needs to restart."<<endl;
     cout<<"We're just collecting some error info,and then we'll restart for you."<<endl;
@@ -69,34 +70,50 @@ int main() {
     cin.get();
     cout<<"\033c";
     cout<<"We will repair your PC."<<endl;
-    double progress=0,increase,seconds;
-    while(progress==100) {
+    double progress=0,increase;
+    long long seconds;
+    while(progress<100) {
         cout<<"\033c";
         cout<<"We will repair your PC."<<endl;
-        cout<<"Repair Progress:"<<progress<<"%";
-        srand((unsigned)time(NULL));
+        cout<<"Repair Progress:"<<progress<<"%"<<endl;
         increase=(rand()%51/10.0);
         progress+=increase;
-        srand((unsigned)time(NULL));
-        seconds=rand()%4700001+300000;
-        usleep(seconds);
+        seconds=rand()%200000+100000;
+        sf::sleep(microseconds(seconds));
 }   cout<<"Sorry,We cannot repair them."<<endl;
-    cout<<"'cause I'm a virus......"
-    usleep(4000000);
-    RenderWindow window(VideoMode(800,600),"System Error");
+    cout<<"'cause I'm a virus......";
+    sf::sleep(microseconds(4000000));
+    VideoMode desktop=
+    VideoMode::getDesktopMode();
+    RenderWindow win2(desktop,"System Error",Style::Fullscreen);
     Text error;
     error.setFont(font);
-    error.setString("I have never left your computer.nand will be watching you...");
     error.setCharacterSize(30);
-    error.setFillColor(Color:Red);
+    error.setFillColor(Color::Red);
     error.setPosition(100,250);
-    while(window.isOpen()) {
+    sf::Clock clk;
+    int line=0;
+    string msg;
+    while(win2.isOpen()) {
     Event e;
-    while(w.pollEvent(e)) {
-        if(e.key.code==keyboard:Escape) {
+    while(win2.pollEvent(e)) {
+        if(w.type==Event::KeyPressed) {
+        if(e.key.code==Keyboard::Escape) {
             window.close();
-} 
-} window.clear(); window.draw(error); window.display();
+} }
+} if(line<5&&clk.getElapsedTime().asSeconds()>1) {
+    msg+="I have never left your computer.And will be watching you...\n";
+    line++;
+    clk.restart();
+}
+win2.clear(); 
+if(line<5) {
+    error.setString(msg);
+} else {
+    error.setString("Press ESC to close");
+    error.setFillColor(Color::White);
+}
+win2.draw(error); win2.display();
 }
     return 0;
 }
